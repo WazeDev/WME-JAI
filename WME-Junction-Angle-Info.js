@@ -5,7 +5,7 @@
 // @match         *://*.waze.com/*editor*
 // @exclude       *://*.waze.com/user/editor*
 // @exclude       *://*.waze.com/editor/sdk/*
-// @version       4.0.1
+// @version       4.1.0
 // @grant         GM_xmlhttpRequest
 // @grant         GM_info
 // @connect       greasyfork.org
@@ -59,7 +59,7 @@
   // **************************************************************************************************************
   const SHOW_UPDATE_MESSAGE = true;
   const SCRIPT_VERSION_CHANGES = [
-    'Updated to use WME SDK async',
+    'Fixed angle markers not appearing on long segments until both ends were in view',
   ];
   const SCRIPT_VERSION = GM_info.script.version.toString();
   const DOWNLOAD_URL = 'https://update.greasyfork.org/scripts/35547/WME%20Junction%20Angle%20Info.user.js';
@@ -679,6 +679,10 @@
             let medianFarNodeId = neighbor.fromNodeId === armNodeId ? neighbor.toNodeId : neighbor.fromNodeId;
             let a_exit_side = ja_getAngleMidleSeg(medianFarNodeId, neighbor);
             let medianFarNode = await sdk.DataModel.Nodes.getById({ nodeId: medianFarNodeId });
+            if (medianFarNode == null) {
+              ja_log('[uturn] median far node ' + medianFarNodeId + ' not loaded — skipping', 3);
+              continue;
+            }
 
             let arm_a = ja_getAngle(armNodeId, armSeg);
             let arm_angle = ja_angle_diff(arm_a, a_arm_side, false);
@@ -2384,6 +2388,10 @@
    * @returns {boolean}
    */
   function ja_is_uturn_qualifying_road(seg) {
+    if (seg == null) {
+      ja_log('[uturn] segment not loaded in SDK model — skipping', 3);
+      return false;
+    }
     var t = seg.roadType;
     if (t === ja_road_type.FREEWAY || t === ja_road_type.RAMP || t === ja_road_type.MAJOR_HIGHWAY || t === ja_road_type.MINOR_HIGHWAY || t === ja_road_type.PRIMARY_STREET) return true;
     if (t === ja_road_type.STREET && ja_getOption('uTurnIncludeStreet')) return true;

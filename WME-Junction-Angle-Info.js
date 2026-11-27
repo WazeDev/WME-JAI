@@ -5,7 +5,7 @@
 // @match         *://*.waze.com/*editor*
 // @exclude       *://*.waze.com/user/editor*
 // @exclude       *://*.waze.com/editor/sdk/*
-// @version       4.1.0
+// @version       4.2.0
 // @grant         GM_xmlhttpRequest
 // @grant         GM_info
 // @connect       greasyfork.org
@@ -59,7 +59,7 @@
   // **************************************************************************************************************
   const SHOW_UPDATE_MESSAGE = true;
   const SCRIPT_VERSION_CHANGES = [
-    'Fixed angle markers not appearing on long segments until both ends were in view',
+    'Fix startup crash after WME removed I18n.missingTranslation',
   ];
   const SCRIPT_VERSION = GM_info.script.version.toString();
   const DOWNLOAD_URL = 'https://update.greasyfork.org/scripts/35547/WME%20Junction%20Angle%20Info.user.js';
@@ -5125,9 +5125,8 @@
    * @returns {string} Translated string, or `key` if no translation exists.
    */
   function ja_getMessage(key) {
-    var tr = I18n.translate('ja.' + key),
-      no_tr = I18n.missingTranslation('ja.' + key);
-    return tr === no_tr ? key : tr;
+    var dict = ((I18n.translations || {})[I18n.locale] || {}).ja || {};
+    return dict[key] !== undefined ? dict[key] : key;
   }
 
   /**

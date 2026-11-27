@@ -117,7 +117,11 @@ Source code and issue tracker: [https://github.com/WazeDev/WME-JAI](https://gith
 
 ## Changelog
 
-### 3.X.X _(current)_
+### 4.X.X _(current)_
+
+- Moved to use WME SDK in async mode!
+
+### 3.X.X
 
 - Rewritten from the ground up for the WME JavaScript SDK (replaces legacy W/OpenLayers API)
 - New: double U-turn detection at H and # intersections — flags ~180° paths across short connector segments (≤30 m, or ≤50 m with incoming lane guidance)
